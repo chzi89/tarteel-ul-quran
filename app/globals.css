@@ -2,7 +2,9 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111827;
+  --muted: #64748b;
+  --surface: #f8fafc;
 }
 
 @theme inline {
@@ -14,13 +16,44 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617;
+    --foreground: #f8fafc;
+    --muted: #94a3b8;
+    --surface: #0f172a;
   }
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
+  min-height: 100%;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.site-nav-link {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+html.dark .site-nav-link {
+  color: #cbd5e1;
+}
+
+.site-nav-link:hover {
+  color: var(--foreground);
+}
+
+html.dark .site-nav-link:hover {
+  color: #ffffff;
 }
