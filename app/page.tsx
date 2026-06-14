@@ -111,9 +111,9 @@ export default function Home() {
 
   const teachersList = [
     {
-      name: "Qari Muhammad Anas",
+      name: "Qari Umer Abdullah",
       role: "Senior Instructor",
-      qualification: "B.A. Quranic Sciences, Al-Azhar",
+      qualification: "Hifz , From Darussalam Hifz Campus ",
       experience: "8 Years Teaching",
       specialization: "Noorani Qaida & Tajweed phonics",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150",
@@ -161,7 +161,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow">
+      <main className="relative `flex-grow">
         <IslamicBackground />
 
         {/* Hero Section */}
@@ -182,7 +182,7 @@ export default function Home() {
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                   Learn Quran with <br />
-                  <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  <span className="`bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent bg-amber-500">
                     Expert Teachers
                   </span>{" "}
                   Worldwide
@@ -221,13 +221,13 @@ export default function Home() {
               >
                 {/* Floating gold ring */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full border border-secondary/15 animate-spin-slow pointer-events-none" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[22rem] h-[22rem] rounded-full border border-dashed border-primary/10 animate-spin-slow pointer-events-none" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 `w-[22rem] `h-[22rem] rounded-full border border-dashed border-primary/10 animate-spin-slow pointer-events-none" />
 
-                <div className="relative overflow-hidden rounded-3xl border border-white/20 shadow-2xl w-full max-w-md aspect-[4/3] bg-teal-900/20 flex items-center justify-center">
+                <div className="relative overflow-hidden rounded-3xl border border-white/20 shadow-2xl w-full max-w-md `aspect-[4/3] bg-teal-900/20 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=600"
-                    alt="Online Quran Student learning Tajweed"
+                    src="/hero.jpg"
+                    alt="Hero image"
                     className="object-cover w-full h-full opacity-90 transition-transform duration-700 hover:scale-105"
                   />
                   {/* Overlay badge with Glassmorphic Arabic calligraphy style */}

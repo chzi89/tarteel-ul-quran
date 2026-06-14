@@ -35,16 +35,25 @@ export default function About() {
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow">
+      <main className="relative `flex-grow">
         <IslamicBackground />
 
         {/* Header Hero Banner */}
-        <section className="relative pt-20 pb-16 md:pt-24 md:pb-20 text-center">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <section className="relative pt-20 pb-16 md:pt-24 md:pb-20 text-center overflow-hidden">
+          <div className="absolute inset-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/teacher.jpg"
+              alt="Teacher hero background"
+              className="object-cover w-full h-full opacity-70"
+            />
+            <div className="absolute inset-0 bg-slate-950/50" />
+          </div>
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
               About Our Academy
             </h1>
-            <p className="text-base md:text-lg text-slate-500 max-w-xl mx-auto">
+            <p className="text-base md:text-lg text-slate-200 max-w-xl mx-auto">
               Nurturing hearts and minds through traditional Quranic scholarship and modern educational technology.
             </p>
           </div>
@@ -71,7 +80,7 @@ export default function About() {
                   We believe that reading the Quran is not simply about vocalizing letters; it is a sacred act of communication with the Creator that requires precision, understanding, and devotional connection. Our structured digital classroom brings this ancient transmission into the comfort of your home.
                 </p>
                 <div className="flex items-center gap-3 bg-primary/5 border border-primary/10 rounded-xl p-4 text-primary dark:text-primary-light">
-                  <ShieldCheck className="h-6 w-6 flex-shrink-0" />
+                  <ShieldCheck className="h-6 w-6 `flex-shrink-0" />
                   <span className="text-xs sm:text-sm font-semibold">
                     Authorized academic curriculums designed by graduates of Medina and Al-Azhar Universities.
                   </span>
@@ -83,11 +92,11 @@ export default function About() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7 }}
-                className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md mx-auto aspect-[4/3]"
+                className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-md mx-auto `aspect-[4/3]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1584281729288-89bd2a16d77a?auto=format&fit=crop&q=80&w=500"
+                  src="/libarary.jpg"
                   alt="Islamic library research"
                   className="object-cover w-full h-full"
                 />
@@ -137,6 +146,78 @@ export default function About() {
           </div>
         </section>
 
+        {/* Teaching Team */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-2 items-center">
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/teacher.jpg"
+                  alt="Our teachers"
+                  className="object-cover object-center w-full h-full `min-h-[420px]"
+                />
+              </div>
+
+              <div className="space-y-6 text-left">
+                <span className="text-xs font-bold text-secondary uppercase tracking-widest">
+                  Meet Our Teachers
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                  Our Expert Instruction Team
+                </h2>
+                <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Each teacher brings deep Qur’anic expertise, personalized guidance, and a warm approach to help you learn Tajweed, recitation, and memorization.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/70 p-6 text-center shadow-sm">
+                <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full bg-slate-200">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/umer.jpeg"
+                    alt="Umar Abdullah"
+                    className="object-cover h-full w-full `min-h-[80px]"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 dark:text-white">Umar Abdullah</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Senior Tajweed Instructor
+                </p>
+               < span className="text-xs text-primary font-semibold mt-1">Hifz & Tajweed Specialist</span>
+                <h3>Coo,Founder</h3>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/70 p-6 text-center shadow-sm">
+                <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full bg-slate-200">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/teacher.jpg"
+                    alt="Umar Farooq"
+                    className="object-cover h-full w-full"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 dark:text-white">Umar Farooq</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Quran Reading Specialist</p>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/70 p-6 text-center shadow-sm">
+                <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full bg-slate-200">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/teacher.jpg"
+                    alt="Sumama"
+                    className="object-cover h-full w-full"
+                  />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 dark:text-white">Sumama</h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Hifz & Tajweed Mentor</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Founder Message */}
         <section className="py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -146,33 +227,35 @@ export default function About() {
                   <div className="h-32 w-32 rounded-full overflow-hidden border-2 border-secondary mb-4 shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200&h=200"
-                      alt="Dr. Tariq Mahmood - Founder"
-                      className="object-cover h-full w-full"
+                      src="/founder.jpeg"
+                      alt="Founder"
+                      className="object-cover object-top h-full w-full"
                     />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">Dr. Tariq Mahmood</h4>
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">Zaki Ur Rehman</h4>
                   <p className="text-xs text-primary font-semibold">Founder & Chairman</p>
                   <p className="text-[10px] text-slate-400 mt-1">Medina University Graduate</p>
                 </div>
+                
+
 
                 <div className="lg:col-span-2 space-y-5">
                   <span className="text-xs font-bold text-secondary uppercase tracking-widest">
                     A Message From Our Founder
                   </span>
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-                    "Connecting Souls to the Divine Recitation"
+                    &quot;Connecting Souls to the Divine Recitation&quot;
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed italic">
-                    "Assalamu Alaikum Wa Rahmatullah,"
+                    &quot;Assalamu Alaikum Wa Rahmatullah,&quot;
                   </p>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    "When we started Tarteel-ul-Quran Academy, our focus was to remove the geographical and logistical barriers to learning the Book of Allah. Correct Tajweed recitation is a trust passed down from generation to generation, and online classrooms shouldn't dilute that authenticity. We are committed to maintaining the highest standard of scholastic selection, providing teachers who can cultivate beautiful recitation and deep understanding for you and your children."
+                    &quot;When we started Tarteel-ul-Quran Academy, our focus was to remove the geographical and logistical barriers to learning the Book of Allah. Correct Tajweed recitation is a trust passed down from generation to generation, and online classrooms should not dilute that authenticity. We are committed to maintaining the highest standard of scholastic selection, providing teachers who can cultivate beautiful recitation and deep understanding for you and your children &quot;
                   </p>
                   <div className="pt-2">
                     {/* Mock signature style text */}
                     <span className="font-serif text-lg text-primary dark:text-primary-light font-bold">
-                      Tariq Mahmood
+                      Zaki Ur Rehman, 
                     </span>
                   </div>
                 </div>
