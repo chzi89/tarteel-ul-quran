@@ -29,7 +29,7 @@ export default function Login() {
     }
   }, [selectedRole]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -38,7 +38,7 @@ export default function Login() {
       return;
     }
 
-    const success = login(email, selectedRole);
+    const success = await login(email, selectedRole);
     if (success) {
       router.push(`/dashboard/${selectedRole}`);
     } else {
@@ -50,7 +50,7 @@ export default function Login() {
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow flex items-center justify-center py-16 px-4">
+      <main className="relative `flex-grow flex items-center justify-center py-16 px-4">
         <IslamicBackground />
 
         <motion.div
@@ -72,7 +72,7 @@ export default function Login() {
 
           {/* Demo Info Indicator */}
           <div className="mb-6 p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl flex items-start gap-2 text-[11px] text-amber-700 dark:text-amber-400 font-semibold leading-relaxed">
-            <Info className="h-4 w-4 flex-shrink-0 text-amber-500 mt-0.5" />
+            <Info className="h-4 w-4 `flex-shrink-0 text-amber-500 mt-0.5" />
             <span>Select a role to autofill mock account credentials for quick developer testing.</span>
           </div>
 
@@ -150,7 +150,7 @@ export default function Login() {
 
           {/* Register Link */}
           <div className="mt-8 text-center text-xs text-slate-500 border-t border-slate-100 dark:border-slate-800/80 pt-6">
-            <span>Don't have an account? </span>
+            <span>Don&apos;t have an account? </span>
             <Link
               href="/auth/register"
               className="font-bold text-primary hover:text-primary-hover"

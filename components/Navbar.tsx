@@ -21,15 +21,17 @@ export const Navbar: React.FC = () => {
     { name: "Contact", href: "/contact" },
   ];
 
-  const handleDemoSwitch = (role: Role) => {
+  const handleDemoSwitch = async (role: Role) => {
     let email = "";
     if (role === "student") email = "omar.farooq@academy.com";
     else if (role === "teacher") email = "anas@tarteel.com";
     else if (role === "admin") email = "admin@tarteel.com";
 
-    login(email, role);
+    const success = await login(email, role);
     setDemoDropdownOpen(false);
-    router.push(`/dashboard/${role}`);
+    if (success) {
+      router.push(`/dashboard/${role}`);
+    }
   };
 
   const isActive = (href: string) => pathname === href;
@@ -73,7 +75,7 @@ export const Navbar: React.FC = () => {
                 {isActive(item.href) && (
                   <motion.div
                     layoutId="navbar-indicator"
-                    className="absolute bottom-0 left-0 h-[2px] w-full bg-primary"
+                    className="absolute bottom-0 left-0 `h-[2px] w-full bg-primary"
                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}

@@ -115,7 +115,6 @@ export default function StudentDashboard() {
     });
 
     setStudents(updated);
-    localStorage.setItem("tarteel_students", JSON.stringify(updated));
 
     if (newProgress === 100) {
       confetti({
@@ -288,7 +287,7 @@ export default function StudentDashboard() {
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4">
                   <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Clock className="h-5 w-5 text-secondary" />
-                    <span>Today's Classes</span>
+                    <span>Todays Classes</span>
                   </h3>
                 </div>
 
@@ -544,7 +543,7 @@ export default function StudentDashboard() {
                   >
                     <h3 className="text-lg font-bold text-slate-950 dark:text-white mb-2">Upload Recitation Submission</h3>
                     <p className="text-xs text-slate-500 mb-4">
-                      Submit an audio file (.mp3, .wav) containing your recitation assessment for the scholar's review.
+                      Submit an audio file (.mp3, .wav) containing your recitation assessment for the scholars review.
                     </p>
 
                     <div className="space-y-4">
@@ -649,7 +648,7 @@ export default function StudentDashboard() {
                   <div
                     key={cId}
                     className={`glass-card rounded-2xl p-6 border shadow-sm flex flex-col justify-between ${
-                      completed ? "border-amber-500/25 bg-amber-500/[0.02]" : "border-slate-100 opacity-60"
+                      completed ? "border-amber-500/25 `bg-amber-500/[0.02]" : "border-slate-100 opacity-60"
                     }`}
                   >
                     <div>
@@ -795,7 +794,7 @@ export default function StudentDashboard() {
 
               <form onSubmit={handleSaveProfile} className="space-y-5">
                 <div className="flex flex-col sm:flex-row items-center gap-6 pb-4 border-b border-slate-100 dark:border-slate-800/80">
-                  <div className="h-20 w-20 rounded-full overflow-hidden border-2 border-secondary shadow-md flex-shrink-0">
+                  <div className="h-20 w-20 rounded-full overflow-hidden border-2 border-secondary shadow-md `flex-shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={profilePic} alt="Omar Farooq" className="h-full w-full object-cover" />
                   </div>

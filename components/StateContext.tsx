@@ -17,7 +17,7 @@ export interface StudentData {
   email: string;
   enrolledCourses: string[];
   attendance: { [date: string]: "present" | "absent" };
-  progress: { [courseId: string]: number }; // percentage
+  progress: { [courseId: string]: number };
   status: "active" | "suspended";
 }
 
@@ -87,16 +87,14 @@ interface StateContextProps {
   setFees: React.Dispatch<React.SetStateAction<FeeRecord[]>>;
   notifications: Notification[];
   setNotifications: React.Dispatch<React.SetStateAction<Notification[]>>;
-  
-  // Actions
-  login: (email: string, role: Role) => boolean;
-  logout: () => void;
+  login: (email: string, role: Role, password?: string) => Promise<boolean>;
+  logout: () => Promise<void>;
   markAttendance: (studentId: string, date: string, status: "present" | "absent") => void;
   addAssignment: (courseId: string, title: string, dueDate: string) => void;
   submitAssignment: (assignmentId: string, fileName: string) => void;
   gradeAssignment: (assignmentId: string, grade: string) => void;
-  registerStudent: (name: string, email: string, courseId: string) => void;
-  registerTeacher: (name: string, email: string, qualification: string, specialization: string) => void;
+  registerStudent: (name: string, email: string, courseId: string, password?: string) => Promise<void>;
+  registerTeacher: (name: string, email: string, password: string, qualification: string, specialization: string) => Promise<void>;
   registerCourse: (title: string, description: string, duration: string, level: "Beginner" | "Intermediate" | "Advanced", teacherName: string, price: string) => void;
   toggleStudentStatus: (studentId: string) => void;
   toggleTeacherStatus: (teacherId: string) => void;
@@ -393,91 +391,108 @@ const initialNotifications: Notification[] = [
   },
 ];
 
+const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
+  const response = await fetch(endpoint, {
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    ...options,
+  });
+
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(data?.error || response.statusText || "API request failed");
+  }
+  return data;
+};
+
 export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [students, setStudents] = useState<StudentData[]>([]);
-  const [teachers, setTeachers] = useState<TeacherData[]>([]);
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [assignments, setAssignments] = useState<Assignment[]>([]);
-  const [fees, setFees] = useState<FeeRecord[]>([]);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [students, setStudents] = useState<StudentData[]>(initialStudents);
+  const [teachers, setTeachers] = useState<TeacherData[]>(initialTeachers);
+  const [courses, setCourses] = useState<Course[]>(initialCourses);
+  const [assignments, setAssignments] = useState<Assignment[]>(initialAssignments);
+  const [fees, setFees] = useState<FeeRecord[]>(initialFees);
+  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
 
-  // Load from localStorage or defaults
   useEffect(() => {
-    const cachedUser = localStorage.getItem("tarteel_user");
-    if (cachedUser) {
-      setCurrentUser(JSON.parse(cachedUser));
-    } else {
-      // Default initial mock session as a Student
-      const defaultUser: User = {
-        name: "Omar Farooq",
-        email: "omar.farooq@academy.com",
-        role: "student",
-        avatar: "/avatar.png",
-      };
-      setCurrentUser(defaultUser);
-      localStorage.setItem("tarteel_user", JSON.stringify(defaultUser));
-    }
+    const init = async () => {
+      try {
+        const [authData, courseData] = await Promise.all([
+          apiFetch("/api/auth/me"),
+          apiFetch("/api/courses"),
+        ]);
+        setCurrentUser(authData?.user || null);
+        setCourses(courseData?.courses || initialCourses);
+      } catch (error) {
+        console.error("Unable to initialize application state", error);
+        setCourses(initialCourses);
+      }
+    };
 
-    const cachedStudents = localStorage.getItem("tarteel_students");
-    setStudents(cachedStudents ? JSON.parse(cachedStudents) : initialStudents);
-
-    const cachedTeachers = localStorage.getItem("tarteel_teachers");
-    setTeachers(cachedTeachers ? JSON.parse(cachedTeachers) : initialTeachers);
-
-    const cachedCourses = localStorage.getItem("tarteel_courses");
-    setCourses(cachedCourses ? JSON.parse(cachedCourses) : initialCourses);
-
-    const cachedAssignments = localStorage.getItem("tarteel_assignments");
-    setAssignments(cachedAssignments ? JSON.parse(cachedAssignments) : initialAssignments);
-
-    const cachedFees = localStorage.getItem("tarteel_fees");
-    setFees(cachedFees ? JSON.parse(cachedFees) : initialFees);
-
-    const cachedNotifs = localStorage.getItem("tarteel_notifications");
-    setNotifications(cachedNotifs ? JSON.parse(cachedNotifs) : initialNotifications);
+    init();
   }, []);
 
-  // Sync back to local storage helper
-  const save = (key: string, data: any) => {
-    localStorage.setItem(key, JSON.stringify(data));
-  };
-
-  const login = (email: string, role: Role): boolean => {
-    let name = "Demo User";
-    
-    if (role === "student") {
-      const match = students.find((s) => s.email.toLowerCase() === email.toLowerCase());
-      name = match ? match.name : "Omar Farooq";
-    } else if (role === "teacher") {
-      const match = teachers.find((t) => t.email.toLowerCase() === email.toLowerCase());
-      name = match ? match.name : "Qari Muhammad Anas";
-    } else if (role === "admin") {
-      name = "Academy Administrator";
+  const login = async (email: string, role: Role, password = "password123") => {
+    try {
+      const data = await apiFetch("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password, role }),
+      });
+      setCurrentUser(data.user);
+      return true;
+    } catch (error) {
+      console.error("Login failed", error);
+      return false;
     }
-
-    const user: User = { name, email, role };
-    setCurrentUser(user);
-    save("tarteel_user", user);
-
-    // Trigger welcoming notification
-    const newNotif: Notification = {
-      id: `notif-${Date.now()}`,
-      title: "Welcome Back!",
-      message: `Successfully logged in as ${name} (${role.toUpperCase()}).`,
-      time: "Just now",
-      read: false,
-    };
-    const updatedNotifs = [newNotif, ...notifications];
-    setNotifications(updatedNotifs);
-    save("tarteel_notifications", updatedNotifs);
-
-    return true;
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      await apiFetch("/api/auth/logout", { method: "POST" });
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
     setCurrentUser(null);
-    localStorage.removeItem("tarteel_user");
+  };
+
+  const enrollCourse = async (courseId: string) => {
+    const data = await apiFetch("/api/users/enroll", {
+      method: "POST",
+      body: JSON.stringify({ courseId }),
+    });
+    setCurrentUser(data.user);
+  };
+
+  const registerStudent = async (
+    name: string,
+    email: string,
+    courseId: string,
+    password = "password123"
+  ) => {
+    const data = await apiFetch("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password, role: "student" }),
+    });
+    setCurrentUser(data.user);
+    if (courseId) {
+      await enrollCourse(courseId);
+    }
+  };
+
+  const registerTeacher = async (
+    name: string,
+    email: string,
+    password: string,
+    qualification: string,
+    specialization: string
+  ) => {
+    const data = await apiFetch("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password, role: "teacher", qualification, specialization }),
+    });
+    setCurrentUser(data.user);
   };
 
   const markAttendance = (studentId: string, date: string, status: "present" | "absent") => {
@@ -494,23 +509,6 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return std;
     });
     setStudents(updated);
-    save("tarteel_students", updated);
-
-    // If active student is updated, notify
-    if (currentUser?.role === "student" && currentUser.email === students.find(s => s.id === studentId)?.email) {
-      const newNotif: Notification = {
-        id: `notif-${Date.now()}`,
-        title: "Attendance Recorded",
-        message: `You were marked ${status.toUpperCase()} for class on ${date}.`,
-        time: "Just now",
-        read: false,
-      };
-      setNotifications(prev => {
-        const up = [newNotif, ...prev];
-        save("tarteel_notifications", up);
-        return up;
-      });
-    }
   };
 
   const addAssignment = (courseId: string, title: string, dueDate: string) => {
@@ -523,11 +521,8 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       dueDate,
       status: "pending",
     };
-    const updated = [newAsg, ...assignments];
-    setAssignments(updated);
-    save("tarteel_assignments", updated);
+    setAssignments((prev) => [newAsg, ...prev]);
 
-    // Notify student
     const newNotif: Notification = {
       id: `notif-${Date.now()}`,
       title: "New Assignment",
@@ -535,9 +530,7 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       time: "Just now",
       read: false,
     };
-    const updatedNotifs = [newNotif, ...notifications];
-    setNotifications(updatedNotifs);
-    save("tarteel_notifications", updatedNotifs);
+    setNotifications((prev) => [newNotif, ...prev]);
   };
 
   const submitAssignment = (assignmentId: string, fileName: string) => {
@@ -550,12 +543,12 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }
       return asg;
-    });
+    }) as Assignment[];
     setAssignments(updated);
-    save("tarteel_assignments", updated);
   };
 
   const gradeAssignment = (assignmentId: string, grade: string) => {
+    const matched = assignments.find((asg) => asg.id === assignmentId);
     const updated = assignments.map((asg) => {
       if (asg.id === assignmentId) {
         return {
@@ -565,12 +558,9 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }
       return asg;
-    });
+    }) as Assignment[];
     setAssignments(updated);
-    save("tarteel_assignments", updated);
 
-    // Notify student
-    const matched = assignments.find(a => a.id === assignmentId);
     if (matched) {
       const newNotif: Notification = {
         id: `notif-${Date.now()}`,
@@ -579,59 +569,18 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         time: "Just now",
         read: false,
       };
-      const updatedNotifs = [newNotif, ...notifications];
-      setNotifications(updatedNotifs);
-      save("tarteel_notifications", updatedNotifs);
+      setNotifications((prev) => [newNotif, ...prev]);
     }
   };
 
-  const registerStudent = (name: string, email: string, courseId: string) => {
-    const newStd: StudentData = {
-      id: `std-${students.length + 1}`,
-      name,
-      email,
-      enrolledCourses: [courseId],
-      attendance: {},
-      progress: { [courseId]: 0 },
-      status: "active",
-    };
-    const updated = [...students, newStd];
-    setStudents(updated);
-    save("tarteel_students", updated);
-
-    // Add tuition ledger
-    const course = courses.find((c) => c.id === courseId);
-    const amount = course ? parseInt(course.price.replace(/[^0-9]/g, "")) : 50;
-    const newFee: FeeRecord = {
-      id: `fee-${Date.now()}`,
-      studentName: name,
-      courseName: course ? course.title : "Quran Course",
-      amount,
-      status: "pending",
-      date: new Date().toISOString().split("T")[0],
-    };
-    const updatedFees = [newFee, ...fees];
-    setFees(updatedFees);
-    save("tarteel_fees", updatedFees);
-  };
-
-  const registerTeacher = (name: string, email: string, qualification: string, specialization: string) => {
-    const newTch: TeacherData = {
-      id: `tch-${teachers.length + 1}`,
-      name,
-      email,
-      qualification,
-      experience: "1 Year",
-      specialization,
-      rating: 5.0,
-      status: "active",
-    };
-    const updated = [...teachers, newTch];
-    setTeachers(updated);
-    save("tarteel_teachers", updated);
-  };
-
-  const registerCourse = (title: string, description: string, duration: string, level: "Beginner" | "Intermediate" | "Advanced", teacherName: string, price: string) => {
+  const registerCourse = (
+    title: string,
+    description: string,
+    duration: string,
+    level: "Beginner" | "Intermediate" | "Advanced",
+    teacherName: string,
+    price: string
+  ) => {
     const newCourse: Course = {
       id: title.toLowerCase().replace(/[^a-z0-9]/g, "-"),
       title,
@@ -642,51 +591,49 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       studentsCount: 0,
       price,
     };
-    const updated = [...courses, newCourse];
-    setCourses(updated);
-    save("tarteel_courses", updated);
+    setCourses((prev) => [...prev, newCourse]);
   };
 
   const toggleStudentStatus = (studentId: string) => {
-    const updated = students.map((std) => {
-      if (std.id === studentId) {
-        return {
-          ...std,
-          status: std.status === "active" ? ("suspended" as const) : ("active" as const),
-        };
-      }
-      return std;
-    });
-    setStudents(updated);
-    save("tarteel_students", updated);
+    setStudents((prev) =>
+      prev.map((std) => {
+        if (std.id === studentId) {
+          return {
+            ...std,
+            status: std.status === "active" ? "suspended" : "active",
+          };
+        }
+        return std;
+      })
+    );
   };
 
   const toggleTeacherStatus = (teacherId: string) => {
-    const updated = teachers.map((tch) => {
-      if (tch.id === teacherId) {
-        return {
-          ...tch,
-          status: tch.status === "active" ? ("suspended" as const) : ("active" as const),
-        };
-      }
-      return tch;
-    });
-    setTeachers(updated);
-    save("tarteel_teachers", updated);
+    setTeachers((prev) =>
+      prev.map((tch) => {
+        if (tch.id === teacherId) {
+          return {
+            ...tch,
+            status: tch.status === "active" ? "suspended" : "active",
+          };
+        }
+        return tch;
+      })
+    );
   };
 
   const payFee = (feeId: string) => {
-    const updated = fees.map((f) => {
-      if (f.id === feeId) {
-        return {
-          ...f,
-          status: "paid" as const,
-        };
-      }
-      return f;
-    });
-    setFees(updated);
-    save("tarteel_fees", updated);
+    setFees((prev) =>
+      prev.map((f) => {
+        if (f.id === feeId) {
+          return {
+            ...f,
+            status: "paid",
+          };
+        }
+        return f;
+      })
+    );
   };
 
   const markNotificationRead = (notifId: string) => {
@@ -697,12 +644,10 @@ export const StateProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return n;
     });
     setNotifications(updated);
-    save("tarteel_notifications", updated);
   };
 
   const clearNotifications = () => {
     setNotifications([]);
-    save("tarteel_notifications", []);
   };
 
   return (

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { MessageSquare, Mail, Phone, MapPin, Send, Check } from "lucide-react";
+import { MessageSquare, Mail, Phone, Send, Check } from "lucide-react";
 
 const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative bg-slate-900 text-slate-350 border-t border-teal-500/20 pt-16 pb-8 transition-colors duration-300">
       {/* Decorative top pattern border */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-secondary to-primary" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 `bg-gradient-to-r from-primary via-secondary to-primary" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-slate-800 pb-12">
@@ -131,14 +131,14 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a href="#" className="text-slate-400 hover:text-secondary transition-colors">
+                <Link href="/privacy" className="text-slate-400 hover:text-secondary transition-colors">
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-slate-400 hover:text-secondary transition-colors">
+                <Link href="/terms" className="text-slate-400 hover:text-secondary transition-colors">
                   Terms of Service
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -175,7 +175,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-secondary" />
-                <span>+1 (234) 567-890</span>
+                <span>+92 (346) 8668-121</span>
               </div>
             </div>
           </div>
@@ -184,7 +184,7 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 text-xs text-slate-500">
           <p>© 2026 Tarteel-ul-Quran Academy. All Rights Reserved.</p>
           <p className="mt-2 sm:mt-0">
-            Designed with devotion to excellence.
+            Designed with devotion to excellence by Zaki & Sibght.
           </p>
         </div>
       </div>

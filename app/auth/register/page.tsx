@@ -22,7 +22,7 @@ export default function Register() {
   const [specialization, setSpecialization] = useState("Tajweed rules & Phonics");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -31,22 +31,25 @@ export default function Register() {
       return;
     }
 
-    if (selectedRole === "student") {
-      registerStudent(name, email, selectedCourse);
-    } else if (selectedRole === "teacher") {
-      registerTeacher(name, email, qualification, specialization);
-    }
+    try {
+      if (selectedRole === "student") {
+        await registerStudent(name, email, selectedCourse, password);
+      } else if (selectedRole === "teacher") {
+        await registerTeacher(name, email, password, qualification, specialization);
+      }
 
-    // Auto-login registered user
-    login(email, selectedRole);
-    router.push(`/dashboard/${selectedRole}`);
+      await login(email, selectedRole, password);
+      router.push(`/dashboard/${selectedRole}`);
+    } catch {
+      setError("Registration failed. Please try again with a different email.");
+    }
   };
 
   return (
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow flex items-center justify-center py-16 px-4">
+      <main className="relative `flex-grow` flex items-center justify-center py-16 px-4">
         <IslamicBackground />
 
         <motion.div

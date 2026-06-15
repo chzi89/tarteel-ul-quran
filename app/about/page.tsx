@@ -74,7 +74,7 @@ export default function About() {
                   Excellence in Quran Learning & Tajweed
                 </h2>
                 <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Founded in 2018, **Tarteel-ul-Quran Academy** was born from a desire to bridge the gap between traditional Islamic learning centers and busy Muslims living in Western countries. 
+                  Founded in 2018, Tarteel-ul-Quran Academy was born from a desire to bridge the gap between traditional Islamic learning centers and busy Muslims living in Western countries. 
                 </p>
                 <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed">
                   We believe that reading the Quran is not simply about vocalizing letters; it is a sacred act of communication with the Creator that requires precision, understanding, and devotional connection. Our structured digital classroom brings this ancient transmission into the comfort of your home.

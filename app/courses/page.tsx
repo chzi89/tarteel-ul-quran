@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { IslamicBackground } from "@/components/IslamicBackground";
 import { useGlobalState } from "@/components/StateContext";
-import { Search, SlidersHorizontal, BookOpen, Clock, Award, CheckCircle2 } from "lucide-react";
+import { Search, SlidersHorizontal, Clock, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 
@@ -23,14 +23,14 @@ export default function Courses() {
     return matchesSearch && matchesLevel;
   });
 
-  const handleEnroll = (courseId: string, courseTitle: string) => {
+  const handleEnroll = async (courseId: string, courseTitle: string) => {
     if (!currentUser) {
       router.push("/auth/login");
       return;
     }
 
     if (currentUser.role === "student") {
-      registerStudent(currentUser.name, currentUser.email, courseId);
+      await registerStudent(currentUser.name, currentUser.email, courseId);
       setEnrolledCourse(courseTitle);
       setTimeout(() => setEnrolledCourse(null), 4000);
     } else {
@@ -42,7 +42,7 @@ export default function Courses() {
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow pb-20">
+      <main className="relative `flex-grow pb-20">
         <IslamicBackground />
 
         {/* Hero Banner */}
@@ -62,7 +62,7 @@ export default function Courses() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="glass-card rounded-2xl p-5 border border-teal-500/5 shadow-sm space-y-4 md:space-y-0 md:flex md:items-center md:justify-between md:gap-4">
               {/* Search input */}
-              <div className="relative flex-grow max-w-md">
+              <div className="relative `flex-grow max-w-md">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <input
                   type="text"

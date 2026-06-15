@@ -4,23 +4,24 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useGlobalState } from "./StateContext";
-import { 
-  Menu, 
-  X, 
-  LogOut, 
-  Bell, 
-  User as UserIcon, 
-  ShieldCheck, 
-  GraduationCap, 
+import {
+  LucideIcon,
+  Menu,
+  X,
+  LogOut,
+  Bell,
+  User as UserIcon,
+  ShieldCheck,
+  GraduationCap,
   Home,
   Sun,
-  Moon
+  Moon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface SidebarItem {
   label: string;
-  icon: any;
+  icon: LucideIcon;
   id: string;
 }
 
@@ -123,7 +124,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-bold text-white">{currentUser?.name}</span>
-                    <span className="text-[10px] text-slate-500 truncate max-w-[140px]">{currentUser?.email}</span>
+                    <span className="text-[10px] text-slate-500 truncate `max-w-[140px]">{currentUser?.email}</span>
                   </div>
                 </div>
                 <button
@@ -185,8 +186,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               {currentUser?.name?.charAt(0) || "U"}
             </div>
             <div className="flex flex-col overflow-hidden">
-              <span className="text-sm font-bold text-white truncate max-w-[130px]">{currentUser?.name}</span>
-              <span className="text-[10px] text-slate-500 truncate max-w-[130px]">{currentUser?.email}</span>
+              <span className="text-sm font-bold text-white truncate `max-w-[130px]">{currentUser?.name}</span>
+              <span className="text-[10px] text-slate-500 truncate `max-w-[130px]">{currentUser?.email}</span>
             </div>
           </div>
 

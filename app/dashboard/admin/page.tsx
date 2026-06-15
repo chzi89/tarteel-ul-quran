@@ -69,17 +69,17 @@ export default function AdminDashboard() {
 
   // Toggle student suspend/activate status
   const handleToggleStudentStatus = (studentId: string) => {
-    const updated = students.map((std) => {
-      if (std.id === studentId) {
-        return {
-          ...std,
-          status: std.status === "active" ? "suspended" : ("active" as const),
-        };
-      }
-      return std;
-    });
-    setStudents(updated);
-    localStorage.setItem("tarteel_students", JSON.stringify(updated));
+    setStudents((prev) =>
+      prev.map((std) => {
+        if (std.id === studentId) {
+          return {
+            ...std,
+            status: std.status === "active" ? "suspended" : "active",
+          };
+        }
+        return std;
+      })
+    );
   };
 
   // Pay Fee Ledger record
@@ -116,11 +116,11 @@ export default function AdminDashboard() {
     setTimeout(() => setCourseSuccess(false), 3000);
   };
 
-  const handleCreateTeacher = (e: React.FormEvent) => {
+  const handleCreateTeacher = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!teacherName.trim() || !teacherEmail.trim()) return;
 
-    registerTeacher(teacherName, teacherEmail, teacherQual, teacherSpec);
+    await registerTeacher(teacherName, teacherEmail, "ChangeMe123!", teacherQual, teacherSpec);
     setTeacherName("");
     setTeacherEmail("");
     setTeacherQual("");
@@ -578,7 +578,7 @@ export default function AdminDashboard() {
                     <div className="space-y-1">
                       <span className="text-sm font-bold text-slate-900 dark:text-white">{fee.studentName}</span>
                       <p className="text-[10px] text-slate-400">
-                        {fee.courseTitle} • Billing Date: {fee.dueDate}
+                        {fee.courseName} • Billing Date: {fee.date}
                       </p>
                     </div>
 

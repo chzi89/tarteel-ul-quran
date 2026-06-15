@@ -23,7 +23,7 @@ export default function ForgotPassword() {
     <div className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 transition-colors duration-300">
       <Navbar />
 
-      <main className="relative flex-grow flex items-center justify-center py-16 px-4">
+      <main className="relative `flex-grow flex items-center justify-center py-16 px-4">
         <IslamicBackground />
 
         <motion.div
@@ -46,7 +46,7 @@ export default function ForgotPassword() {
           {submitted ? (
             <div className="space-y-6">
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-450 flex items-start gap-3 text-xs font-semibold leading-relaxed">
-                <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald-500 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 `flex-shrink-0 text-emerald-500 mt-0.5" />
                 <span>
                   A password reset link has been dispatched to **{email}**. Please click the link inside to configure a new password (demo routing: use the button below to simulate link click).
                 </span>

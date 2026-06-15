@@ -13,7 +13,6 @@ import {
   Calendar, 
   Users, 
   Clock, 
-  BookOpen, 
   Activity, 
   ChevronDown, 
   ArrowRight, 
@@ -38,7 +37,7 @@ export default function Home() {
     },
     {
       q: "Are the teachers certified?",
-      a: "Yes, 100% of our teachers hold authentic certificates (Ijazah) and are graduates of leading Islamic institutions like Al-Azhar University. They go through rigorous testing and background checks.",
+      a: "Yes, 100% of our teachers hold authentic certificates (Ijazah) and are graduates of leading Islamic institutions . They go through rigorous testing and background checks.",
     },
     {
       q: "Can I choose my own schedule?",
@@ -54,14 +53,14 @@ export default function Home() {
     },
   ];
 
-  const handleEnroll = (courseId: string, courseTitle: string) => {
+  const handleEnroll = async (courseId: string, courseTitle: string) => {
     if (!currentUser) {
       router.push("/auth/login");
       return;
     }
 
     if (currentUser.role === "student") {
-      registerStudent(currentUser.name, currentUser.email, courseId);
+      await registerStudent(currentUser.name, currentUser.email, courseId);
       setEnrolledCourseId(courseTitle);
       setTimeout(() => setEnrolledCourseId(null), 4000);
     } else {
@@ -182,7 +181,7 @@ export default function Home() {
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                   Learn Quran with <br />
-                  <span className="`bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent bg-amber-500">
+                  <span className="`bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent bg-amber-400">
                     Expert Teachers
                   </span>{" "}
                   Worldwide
